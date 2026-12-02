@@ -1,251 +1,691 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PixelForge: guia de setup gamer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#F4F3FB;--surface:#FFFFFF;--ink:#1B1740;--muted:#4A4573;--brand:#4B2FD0;--brand-ink:#FFFFFF;--hot:#D6246E;--line:#C9C4E6;--danger:#B3123F;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14102B;--surface:#1D1840;--ink:#EEEBFF;--muted:#B7B2DA;--brand:#6FE3F5;--brand-ink:#14102B;--hot:#FF6FAE;--line:#3A3470;--danger:#FF9DB8;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#14102B;--surface:#1D1840;--ink:#EEEBFF;--muted:#B7B2DA;--brand:#6FE3F5;--brand-ink:#14102B;--hot:#FF6FAE;--line:#3A3470;--danger:#FF9DB8;color-scheme:dark}
-:root[data-contrast="high"]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#000;--line:#000;--brand:#2A1590;--brand-ink:#fff;--danger:#7A0000}
-:root[data-theme="dark"][data-contrast="high"]{--bg:#000;--surface:#000;--ink:#fff;--muted:#fff;--line:#fff;--brand:#8FF0FF;--brand-ink:#000;--danger:#FFB4C8}
-html{font-size:calc(100% * var(--fs,1));scroll-padding-top:env(safe-area-inset-top,0px)}
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;line-height:1.6}
-h1,h2,h3{font-family:"Chakra Petch",system-ui,sans-serif;line-height:1.15;margin:0 0 .5em}
-h1{font-size:clamp(2.2rem,6vw,3.7rem);max-width:15ch}
-h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}h3{font-size:1.2rem}
-p{max-width:65ch;margin:0 0 1em}
-a{color:var(--brand)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 1.25rem}
-section{padding:3rem 0}
-:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
-.skip{position:absolute;left:-999px;top:0;background:var(--brand);color:var(--brand-ink);padding:.6rem 1rem;z-index:30}
-.skip:focus{left:.5rem;top:.5rem}
-header.top{border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:env(safe-area-inset-top,0px);z-index:10}
-header.top .wrap{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:.6rem;padding-bottom:.6rem}
-.logo{font-family:"Chakra Petch",sans-serif;font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--ink);margin-right:auto}
-nav a{margin-right:1rem;text-decoration:none;color:var(--ink);font-weight:600}
-nav a:hover{text-decoration:underline}
-.btn{font:inherit;font-weight:700;border:2px solid var(--brand);background:var(--brand);color:var(--brand-ink);padding:.55rem 1.1rem;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
-.btn.ghost{background:transparent;color:var(--brand)}
-.btn:hover{filter:brightness(1.1)}
-.hero .wrap{display:grid;gap:2rem;grid-template-columns:1.1fr .9fr;align-items:center}
-.hero p.lead{font-size:1.2rem;color:var(--muted)}
-.hero svg{width:100%;height:auto;display:block}
-.grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1.2rem}
-.card .tag{display:inline-block;font-size:.85rem;font-weight:700;color:var(--brand);border:1px solid var(--brand);border-radius:4px;padding:0 .5rem;margin-bottom:.5rem}
-.explain{border-left:6px solid var(--hot)}
-.tools{display:flex;gap:1rem;flex-wrap:wrap;align-items:end;margin-bottom:1rem}
-.tools input[type=search]{min-width:240px}
-[role=tablist]{display:flex;gap:.4rem;flex-wrap:wrap}
-[role=tab]{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:.45rem 1rem;border-radius:6px 6px 0 0;cursor:pointer}
-[role=tab][aria-selected=true]{border-color:var(--brand);background:var(--brand);color:var(--brand-ink)}
-label{display:block;font-weight:700;margin-bottom:.25rem}
-input,select,textarea{font:inherit;width:100%;padding:.6rem .75rem;border:2px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
-.field{margin-bottom:1rem}
-.err{color:var(--danger);font-weight:600;min-height:1.4em;margin:.2rem 0 0;font-size:.95rem}
-.status{font-weight:700;color:var(--brand)}
-.carousel{background:var(--surface);border:2px solid var(--line);border-radius:12px;overflow:hidden}
-.slide{display:none;margin:0}.slide.on{display:block}
-.slide svg{width:100%;height:auto;display:block}
-.slide figcaption{padding:.8rem 1.2rem;font-weight:600}
-.ctrl{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.6rem}
-.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--brand);background:transparent;padding:0;cursor:pointer}
-.dot[aria-current=true]{background:var(--brand)}
-.two{display:grid;gap:2rem;grid-template-columns:1fr 1fr}
-footer{background:var(--surface);border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
-footer .wrap{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-footer p{font-size:.95rem;color:var(--muted)}
-.a11y-btn{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:20}
-#a11y{position:fixed;right:1rem;bottom:calc(4.5rem + env(safe-area-inset-bottom,0px));z-index:20;width:min(320px,calc(100% - 2rem));background:var(--surface);border:2px solid var(--brand);border-radius:12px;padding:1rem;box-shadow:0 8px 30px rgba(0,0,0,.35)}
-#a11y[hidden],#login[hidden],#site[hidden]{display:none}
-#a11y .row{display:flex;gap:.5rem;flex-wrap:wrap;margin:.4rem 0 .8rem}
-.narrow{max-width:440px}
-@media (max-width:760px){.hero .wrap,.two{grid-template-columns:1fr}}
-@keyframes draw{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
-.line{stroke-dasharray:600;animation:draw 2.4s ease-out both}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-:root[data-motion="off"] *{animation:none!important;transition:none!important}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Guia em português de hardware e periféricos gamer: glossário, ideias de setup e dicas para montar seu PC.">
+  <title>PixelForge: guia de setup gamer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================
+   PixelForge - folha de estilos
+   Índice: 1 Variáveis e temas | 2 Base | 3 Layout | 4 Componentes
+           5 Formulários | 6 Painel de acessibilidade | 7 Responsivo e animações
+   ========================================================== */
+
+/* ---------- 1. Variáveis e temas ---------- */
+:root {
+  --bg: #F4F3FB; --surface: #FFFFFF; --ink: #1B1740; --muted: #4A4573;
+  --brand: #4B2FD0; --brand-ink: #FFFFFF; --hot: #D6246E; --line: #C9C4E6; --danger: #B3123F;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #14102B; --surface: #1D1840; --ink: #EEEBFF; --muted: #B7B2DA;
+    --brand: #6FE3F5; --brand-ink: #14102B; --hot: #FF6FAE; --line: #3A3470; --danger: #FF9DB8;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #14102B; --surface: #1D1840; --ink: #EEEBFF; --muted: #B7B2DA;
+  --brand: #6FE3F5; --brand-ink: #14102B; --hot: #FF6FAE; --line: #3A3470; --danger: #FF9DB8;
+  color-scheme: dark;
+}
+:root[data-contrast="high"] {
+  --bg: #fff; --surface: #fff; --ink: #000; --muted: #000; --line: #000;
+  --brand: #2A1590; --brand-ink: #fff; --danger: #7A0000;
+}
+:root[data-theme="dark"][data-contrast="high"] {
+  --bg: #000; --surface: #000; --ink: #fff; --muted: #fff; --line: #fff;
+  --brand: #8FF0FF; --brand-ink: #000; --danger: #FFB4C8;
+}
+
+/* ---------- 2. Base ---------- */
+html { font-size: calc(100% * var(--fs, 1)); scroll-padding-top: env(safe-area-inset-top, 0px); }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Figtree, system-ui, sans-serif; line-height: 1.6; }
+h1, h2, h3 { font-family: "Chakra Petch", system-ui, sans-serif; line-height: 1.15; margin: 0 0 .5em; }
+h1 { font-size: clamp(2.2rem, 6vw, 3.7rem); max-width: 15ch; }
+h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+h3 { font-size: 1.2rem; }
+p { max-width: 65ch; margin: 0 0 1em; }
+a { color: var(--brand); }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+
+/* ---------- 3. Layout ---------- */
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+.narrow { max-width: 440px; }
+section { padding: 3rem 0; }
+.grid { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.two { display: grid; gap: 2rem; grid-template-columns: 1fr 1fr; }
+.hero .wrap { display: grid; gap: 2rem; grid-template-columns: 1.1fr .9fr; align-items: center; }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); }
+.hero svg { width: 100%; height: auto; display: block; }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--brand); color: var(--brand-ink); padding: .6rem 1rem; z-index: 30; }
+.skip:focus { left: .5rem; top: .5rem; }
+
+header.top { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; }
+header.top .wrap { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: .6rem; padding-bottom: .6rem; }
+.logo { font-family: "Chakra Petch", sans-serif; font-weight: 700; font-size: 1.35rem; text-decoration: none; color: var(--ink); margin-right: auto; }
+nav a { margin-right: 1rem; text-decoration: none; color: var(--ink); font-weight: 600; }
+nav a:hover { text-decoration: underline; }
+.auth-bar { display: flex; align-items: center; gap: .5rem; }
+.auth-bar > span { display: inline-flex; align-items: center; gap: .5rem; }
+
+footer { background: var(--surface); border-top: 1px solid var(--line); padding: 2rem 0; margin-top: 2rem; }
+footer .wrap { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+footer p { font-size: .95rem; color: var(--muted); }
+
+/* ---------- 4. Componentes ---------- */
+.btn { font: inherit; font-weight: 700; border: 2px solid var(--brand); background: var(--brand); color: var(--brand-ink); padding: .55rem 1.1rem; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+.btn.ghost { background: transparent; color: var(--brand); }
+.btn:hover { filter: brightness(1.1); }
+.mt { margin-top: .5rem; }
+
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1.2rem; }
+.card .tag { display: inline-block; font-size: .85rem; font-weight: 700; color: var(--brand); border: 1px solid var(--brand); border-radius: 4px; padding: 0 .5rem; margin-bottom: .5rem; }
+.explain { border-left: 6px solid var(--hot); }
+
+.tools { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin-bottom: 1rem; }
+.tools input[type=search] { min-width: 240px; }
+.lista { padding-top: 1rem; }
+[role=tablist] { display: flex; gap: .4rem; flex-wrap: wrap; }
+[role=tab] { font: inherit; font-weight: 700; border: 2px solid var(--line); background: var(--surface); color: var(--ink); padding: .45rem 1rem; border-radius: 6px 6px 0 0; cursor: pointer; }
+[role=tab][aria-selected=true] { border-color: var(--brand); background: var(--brand); color: var(--brand-ink); }
+
+.carousel { background: var(--surface); border: 2px solid var(--line); border-radius: 12px; overflow: hidden; }
+.slide { display: none; margin: 0; }
+.slide.on { display: block; }
+.slide svg { width: 100%; height: auto; display: block; }
+.slide figcaption { padding: .8rem 1.2rem; font-weight: 600; }
+.ctrl { display: flex; align-items: center; justify-content: center; gap: .6rem; padding: .6rem; }
+.dots { display: flex; gap: .5rem; }
+.dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand); background: transparent; padding: 0; cursor: pointer; }
+.dot[aria-current=true] { background: var(--brand); }
+
+/* ---------- 5. Formulários ---------- */
+label { display: block; font-weight: 700; margin-bottom: .25rem; }
+input, select, textarea { font: inherit; width: 100%; padding: .6rem .75rem; border: 2px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink); }
+input[aria-invalid=true], select[aria-invalid=true], textarea[aria-invalid=true] { border-color: var(--danger); }
+.field { margin-bottom: 1rem; }
+.err { color: var(--danger); font-weight: 600; min-height: 1.4em; margin: .2rem 0 0; font-size: .95rem; }
+.hint { color: var(--muted); font-size: .9rem; margin: .2rem 0 0; }
+.status { font-weight: 700; color: var(--brand); }
+.status.flush { margin: 0; }
+
+/* ---------- 6. Painel de acessibilidade ---------- */
+.a11y-btn { position: fixed; right: 1rem; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); z-index: 20; }
+#a11y { position: fixed; right: 1rem; bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)); z-index: 20; width: min(320px, calc(100% - 2rem)); background: var(--surface); border: 2px solid var(--brand); border-radius: 12px; padding: 1rem; box-shadow: 0 8px 30px rgba(0, 0, 0, .35); }
+#a11y .row { display: flex; gap: .5rem; flex-wrap: wrap; margin: .4rem 0 .8rem; }
+
+/* ---------- 7. Responsivo e animações ---------- */
+@media (max-width: 760px) { .hero .wrap, .two { grid-template-columns: 1fr; } }
+@keyframes draw { from { stroke-dashoffset: 600; } to { stroke-dashoffset: 0; } }
+.line { stroke-dasharray: 600; animation: draw 2.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+:root[data-motion="off"] *, :root[data-motion="off"] *::before, :root[data-motion="off"] *::after { animation: none !important; transition: none !important; }
+  </style>
 </head>
 <body>
-<a class="skip" href="#conteudo">Pular para o conteúdo</a>
-<header class="top"><div class="wrap">
-<a class="logo" href="#inicio">PixelForge</a>
-<nav aria-label="Principal"><a href="#glossario">Glossário</a><a href="#setups">Setups</a><a href="#contato">Contato</a></nav>
-<a class="btn ghost" href="#login">Entrar</a>
-</div></header>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<main id="conteudo">
-<div id="site">
-<section class="hero" id="inicio"><div class="wrap">
-<div>
-<h1>Monte um setup que roda o que você joga</h1>
-<p class="lead">Um guia em português para entender hardware e periféricos gamer, sem decorar siglas: do FPS ao monitor certo para a sua placa de vídeo.</p>
-<a class="btn" href="#glossario">Entender os termos</a>
-</div>
-<div role="img" aria-label="Ilustração de um monitor gamer exibindo um gráfico de FPS e o valor 144">
-<svg viewBox="0 0 360 270" aria-hidden="true">
-<rect x="10" y="10" width="340" height="205" rx="14" fill="#241F4D"/>
-<rect x="22" y="22" width="316" height="181" rx="6" fill="#0B0A1F"/>
-<g stroke="#2E2A63" stroke-width="1"><path d="M22 67H338M22 112H338M22 157H338M101 22V203M180 22V203M259 22V203"/></g>
-<polyline class="line" fill="none" stroke="#6FE3F5" stroke-width="3" stroke-linejoin="round" points="30,150 60,120 90,135 120,90 150,100 180,70 210,85 240,60 270,72 300,48 330,55"/>
-<text x="34" y="52" fill="#FF6FAE" font-family="Chakra Petch,sans-serif" font-size="30" font-weight="700">144 FPS</text>
-<path d="M150 215h60l10 30H140z" fill="#241F4D"/><rect x="100" y="245" width="160" height="12" rx="6" fill="#241F4D"/>
-</svg></div>
-</div></section>
+  <!-- ===== Cabeçalho ===== -->
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#inicio">PixelForge</a>
+      <nav aria-label="Principal">
+        <a href="#glossario">Glossário</a>
+        <a href="#setups">Setups</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="auth-bar">
+        <span id="guestBox">
+          <a class="btn ghost" href="#login">Entrar</a>
+          <a class="btn" href="#cadastro">Cadastrar</a>
+        </span>
+        <span id="userBox" hidden>
+          Olá, <strong id="userName"></strong>
+          <button type="button" class="btn ghost" id="btnSair">Sair</button>
+        </span>
+      </div>
+    </div>
+  </header>
 
-<section id="como"><div class="wrap">
-<h2>Por onde começar</h2>
-<div class="grid">
-<article class="card explain"><h3>Placa de vídeo primeiro</h3><p>Na maioria dos jogos, é a peça que mais pesa no FPS. Defina o orçamento dela antes das demais.</p></article>
-<article class="card explain"><h3>Monitor na medida</h3><p>Um monitor de taxa alta só vale a pena se o PC entregar FPS para acompanhar. Combine resolução e placa de vídeo.</p></article>
-<article class="card explain"><h3>Conforto conta</h3><p>Teclado, mouse e cadeira definem quantas horas você aguenta jogar. Escolha pelo que cabe na sua mão e na sua mesa.</p></article>
-</div></div></section>
+  <main id="conteudo">
 
-<section id="glossario"><div class="wrap">
-<h2>Glossário gamer</h2>
-<p>Busque um termo ou filtre por categoria.</p>
-<div class="tools">
-<div><label for="q">Buscar termo</label><input id="q" type="search" placeholder="Ex.: FPS" autocomplete="off"></div>
-<p id="count" class="status" role="status" aria-live="polite" style="margin:0"></p>
-</div>
-<div role="tablist" aria-label="Filtrar por categoria" id="tabs">
-<button role="tab" data-f="todos" aria-selected="true" aria-controls="lista">Todos</button>
-<button role="tab" data-f="Desempenho" aria-selected="false" tabindex="-1" aria-controls="lista">Desempenho</button>
-<button role="tab" data-f="Imagem" aria-selected="false" tabindex="-1" aria-controls="lista">Imagem</button>
-<button role="tab" data-f="Hardware" aria-selected="false" tabindex="-1" aria-controls="lista">Hardware</button>
-<button role="tab" data-f="Periféricos" aria-selected="false" tabindex="-1" aria-controls="lista">Periféricos</button>
-</div>
-<div id="lista" class="grid" role="tabpanel" style="padding-top:1rem"></div>
-</div></section>
+    <!-- ===== Site principal ===== -->
+    <div id="site">
 
-<section id="setups"><div class="wrap">
-<h2>Ideias de setup</h2>
-<div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Galeria de setups">
-<div id="slides"></div>
-<div class="ctrl">
-<button class="btn ghost" id="prev" aria-label="Imagem anterior">Anterior</button>
-<span id="dots" style="display:flex;gap:.5rem"></span>
-<button class="btn ghost" id="next" aria-label="Próxima imagem">Próxima</button>
-</div></div>
-</div></section>
+      <section class="hero" id="inicio">
+        <div class="wrap">
+          <div>
+            <h1>Monte um setup que roda o que você joga</h1>
+            <p class="lead">Um guia em português para entender hardware e periféricos gamer, sem decorar siglas: do FPS ao monitor certo para a sua placa de vídeo.</p>
+            <a class="btn" href="#glossario">Entender os termos</a>
+          </div>
+          <div role="img" aria-label="Ilustração de um monitor gamer exibindo um gráfico de FPS e o valor 144">
+            <svg viewBox="0 0 360 270" aria-hidden="true">
+              <rect x="10" y="10" width="340" height="205" rx="14" fill="#241F4D"/>
+              <rect x="22" y="22" width="316" height="181" rx="6" fill="#0B0A1F"/>
+              <g stroke="#2E2A63" stroke-width="1"><path d="M22 67H338M22 112H338M22 157H338M101 22V203M180 22V203M259 22V203"/></g>
+              <polyline class="line" fill="none" stroke="#6FE3F5" stroke-width="3" stroke-linejoin="round" points="30,150 60,120 90,135 120,90 150,100 180,70 210,85 240,60 270,72 300,48 330,55"/>
+              <text x="34" y="52" fill="#FF6FAE" font-family="Chakra Petch,sans-serif" font-size="30" font-weight="700">144 FPS</text>
+              <path d="M150 215h60l10 30H140z" fill="#241F4D"/>
+              <rect x="100" y="245" width="160" height="12" rx="6" fill="#241F4D"/>
+            </svg>
+          </div>
+        </div>
+      </section>
 
-<section id="contato"><div class="wrap two">
-<div>
-<h2>Fale com a gente</h2>
-<p>Ficou com dúvida sobre uma peça ou quer sugerir um termo para o glossário? Escreva por aqui.</p>
-</div>
-<form id="form" novalidate>
-<div class="field"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
-<div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
-<div class="field"><label for="assunto">Assunto</label><select id="assunto"><option>Dúvida sobre hardware</option><option>Sugestão de termo</option><option>Outro assunto</option></select></div>
-<div class="field"><label for="msg">Mensagem</label><textarea id="msg" rows="4" aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
-<button class="btn" type="submit">Enviar mensagem</button>
-<p class="status" id="ok" role="status" aria-live="polite"></p>
-</form>
-</div></section>
-</div>
+      <section id="como">
+        <div class="wrap">
+          <h2>Por onde começar</h2>
+          <div class="grid">
+            <article class="card explain"><h3>Placa de vídeo primeiro</h3><p>Na maioria dos jogos, é a peça que mais pesa no FPS. Defina o orçamento dela antes das demais.</p></article>
+            <article class="card explain"><h3>Monitor na medida</h3><p>Um monitor de taxa alta só vale a pena se o PC entregar FPS para acompanhar. Combine resolução e placa de vídeo.</p></article>
+            <article class="card explain"><h3>Conforto conta</h3><p>Teclado, mouse e cadeira definem quantas horas você aguenta jogar. Escolha pelo que cabe na sua mão e na sua mesa.</p></article>
+          </div>
+        </div>
+      </section>
 
-<section id="login" hidden><div class="wrap narrow">
-<h2>Entrar</h2>
-<p>Acesse para salvar seus setups favoritos. Esta página é uma demonstração: nenhum dado é enviado.</p>
-<form id="fl" novalidate>
-<div class="field"><label for="le">E-mail</label><input id="le" type="email" autocomplete="email"></div>
-<div class="field"><label for="ls">Senha</label><input id="ls" type="password" autocomplete="current-password">
-<button type="button" class="btn ghost" id="ver" aria-pressed="false" style="margin-top:.5rem">Mostrar senha</button></div>
-<button class="btn" type="submit">Entrar</button>
-<p class="err" id="lerr" role="alert"></p>
-<p class="status" id="lok" role="status"></p>
-</form>
-<p><a href="#inicio">Voltar ao site</a></p>
-</div></section>
-</main>
+      <section id="glossario">
+        <div class="wrap">
+          <h2>Glossário gamer</h2>
+          <p>Busque um termo ou filtre por categoria.</p>
+          <div class="tools">
+            <div>
+              <label for="q">Buscar termo</label>
+              <input id="q" type="search" placeholder="Ex.: FPS" autocomplete="off">
+            </div>
+            <p id="count" class="status flush" role="status" aria-live="polite"></p>
+          </div>
+          <div role="tablist" aria-label="Filtrar por categoria" id="tabs">
+            <button role="tab" data-f="todos" aria-selected="true" aria-controls="lista">Todos</button>
+            <button role="tab" data-f="Desempenho" aria-selected="false" tabindex="-1" aria-controls="lista">Desempenho</button>
+            <button role="tab" data-f="Imagem" aria-selected="false" tabindex="-1" aria-controls="lista">Imagem</button>
+            <button role="tab" data-f="Hardware" aria-selected="false" tabindex="-1" aria-controls="lista">Hardware</button>
+            <button role="tab" data-f="Periféricos" aria-selected="false" tabindex="-1" aria-controls="lista">Periféricos</button>
+          </div>
+          <div id="lista" class="grid lista" role="tabpanel"></div>
+        </div>
+      </section>
 
-<footer><div class="wrap">
-<div><h3>PixelForge</h3><p>Guia de hardware e periféricos para quem joga no PC.</p></div>
-<div><h3>Navegação</h3><p><a href="#glossario">Glossário</a><br><a href="#setups">Setups</a><br><a href="#contato">Contato</a></p></div>
-<div><h3>Projeto</h3><p>Projeto Final de Desenvolvimento de Interfaces, 2/2026.<br>Felipe Menezes da Costa Marinello, RA 22602246.</p></div>
-</div></footer>
+      <section id="setups">
+        <div class="wrap">
+          <h2>Ideias de setup</h2>
+          <div class="carousel" role="group" aria-roledescription="carrossel" aria-label="Galeria de setups">
+            <div id="slides"></div>
+            <div class="ctrl">
+              <button class="btn ghost" id="prev" aria-label="Imagem anterior">Anterior</button>
+              <span id="dots" class="dots"></span>
+              <button class="btn ghost" id="next" aria-label="Próxima imagem">Próxima</button>
+            </div>
+          </div>
+        </div>
+      </section>
 
-<button class="btn a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11y">Acessibilidade</button>
-<div id="a11y" hidden role="dialog" aria-label="Opções de acessibilidade">
-<h3>Acessibilidade</h3>
-<div class="row"><button class="btn ghost" id="theme" aria-pressed="false">Modo escuro</button><button class="btn ghost" id="contrast" aria-pressed="false">Alto contraste</button></div>
-<div class="row"><button class="btn ghost" id="fm" aria-label="Diminuir fonte">A−</button><button class="btn ghost" id="fp" aria-label="Aumentar fonte">A+</button><button class="btn ghost" id="fr">Fonte padrão</button></div>
-<div class="row"><button class="btn ghost" id="motion" aria-pressed="false">Pausar animações</button></div>
-</div>
+      <section id="contato">
+        <div class="wrap two">
+          <div>
+            <h2>Fale com a gente</h2>
+            <p>Ficou com dúvida sobre uma peça ou quer sugerir um termo para o glossário? Escreva por aqui.</p>
+          </div>
+          <form id="form" novalidate>
+            <div class="field"><label for="nome">Nome</label><input id="nome" autocomplete="name" aria-describedby="e-nome"><p class="err" id="e-nome"></p></div>
+            <div class="field"><label for="email">E-mail</label><input id="email" type="email" autocomplete="email" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+            <div class="field">
+              <label for="assunto">Assunto</label>
+              <select id="assunto">
+                <option>Dúvida sobre hardware</option>
+                <option>Sugestão de termo</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+            <div class="field"><label for="msg">Mensagem</label><textarea id="msg" rows="4" aria-describedby="e-msg"></textarea><p class="err" id="e-msg"></p></div>
+            <button class="btn" type="submit">Enviar mensagem</button>
+            <p class="status" id="ok" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </div>
 
-<script>
-const R=document.documentElement,$=s=>document.querySelector(s);
-const terms=[
-{n:"FPS",c:"Desempenho",d:"Quadros por segundo. Quanto maior, mais fluida a imagem. Para muitos jogadores, 60 FPS é o mínimo confortável."},
-{n:"Latência",c:"Desempenho",d:"Atraso entre a sua ação e a resposta na tela. Pesa mais em jogos competitivos."},
-{n:"DLSS e FSR",c:"Desempenho",d:"Tecnologias que reconstroem a imagem em resolução maior a partir de uma menor, ganhando FPS com pouca perda de qualidade."},
-{n:"Taxa de atualização (Hz)",c:"Imagem",d:"Quantas vezes o monitor atualiza a imagem por segundo. Um monitor de 144 Hz só mostra seu potencial se o PC entregar FPS próximo disso."},
-{n:"Resolução",c:"Imagem",d:"Quantidade de pixels da imagem, como 1080p, 1440p e 4K. Mais pixels deixam tudo mais nítido, mas exigem mais da placa de vídeo."},
-{n:"Ray tracing",c:"Imagem",d:"Técnica que simula o caminho da luz para criar reflexos e sombras realistas. Exige muito da placa de vídeo."},
-{n:"GPU (placa de vídeo)",c:"Hardware",d:"Desenha as imagens do jogo. Na maioria dos casos, é a peça que mais influencia o FPS."},
-{n:"Memória RAM",c:"Hardware",d:"Memória de trabalho do PC. Hoje, 16 GB é um ponto de partida comum para jogar."},
-{n:"SSD NVMe",c:"Hardware",d:"Tipo de SSD ligado direto à placa-mãe. Carrega jogos bem mais rápido que um HD."},
-{n:"Teclado mecânico",c:"Periféricos",d:"Cada tecla tem um interruptor próprio. Ele muda o som, o toque e a durabilidade."},
-{n:"DPI do mouse",c:"Periféricos",d:"Sensibilidade do mouse: quanto o cursor anda a cada movimento da mão. Ajuste ao seu estilo de jogo."}];
-function desk(bg,glow,mons,kx){return `<svg viewBox="0 0 600 260" aria-hidden="true"><rect width="600" height="260" fill="${bg}"/><ellipse cx="300" cy="170" rx="260" ry="90" fill="${glow}" opacity=".18"/>${mons.map(m=>`<rect x="${m[0]}" y="${190-m[2]}" width="${m[1]}" height="${m[2]}" rx="8" fill="#0B0A1F" stroke="${glow}" stroke-width="3"/><rect x="${m[0]+8}" y="${198-m[2]}" width="${m[1]-16}" height="${m[2]-16}" rx="3" fill="${glow}" opacity=".3"/><rect x="${m[0]+m[1]/2-6}" y="190" width="12" height="16" fill="#2A2650"/>`).join("")}<rect y="204" width="600" height="56" fill="#241F4D"/><rect x="${kx}" y="222" width="150" height="18" rx="4" fill="#0B0A1F" stroke="${glow}"/><rect x="${kx+190}" y="222" width="22" height="30" rx="11" fill="#0B0A1F" stroke="${glow}"/></svg>`}
-const slides=[
-{t:"Setup compacto: um monitor, teclado e mouse bem posicionados.",s:desk("#1D1840","#6FE3F5",[[190,220,120]],200)},
-{t:"Setup duplo: o jogo em um monitor, chat e música no outro.",s:desk("#2A1747","#FF6FAE",[[90,200,110],[310,200,110]],170)},
-{t:"Setup ultrawide: um monitor largo para corrida e simulação.",s:desk("#10213F","#8F7CFF",[[130,340,100]],200)}];
-let si=0;
-$("#slides").innerHTML=slides.map((x,i)=>`<figure class="slide" aria-roledescription="slide" aria-label="${i+1} de ${slides.length}">${x.s}<figcaption>${x.t}</figcaption></figure>`).join("");
-$("#dots").innerHTML=slides.map((x,i)=>`<button class="dot" aria-label="Ir para imagem ${i+1}" data-i="${i}"></button>`).join("");
-function show(i){si=(i+slides.length)%slides.length;document.querySelectorAll(".slide").forEach((e,k)=>e.classList.toggle("on",k===si));document.querySelectorAll(".dot").forEach((e,k)=>e.setAttribute("aria-current",k===si))}
-$("#prev").onclick=()=>show(si-1);$("#next").onclick=()=>show(si+1);
-$("#dots").onclick=e=>{if(e.target.dataset.i)show(+e.target.dataset.i)};
-$(".carousel").addEventListener("keydown",e=>{if(e.key==="ArrowLeft")show(si-1);if(e.key==="ArrowRight")show(si+1)});
-show(0);
-const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
-let filtro="todos";
-function lista(){const q=norm($("#q").value.trim());
-const r=terms.filter(p=>(filtro==="todos"||p.c===filtro)&&norm(p.n).includes(q));
-$("#lista").innerHTML=r.length?r.map(p=>`<article class="card"><span class="tag">${p.c}</span><h3>${p.n}</h3><p>${p.d}</p></article>`).join(""):`<p>Nenhum termo encontrado. Tente outra palavra ou limpe a busca.</p>`;
-$("#count").textContent=r.length+(r.length===1?" termo encontrado":" termos encontrados")}
-$("#q").oninput=lista;
-const tabs=[...document.querySelectorAll("[role=tab]")];
-function tab(i){tabs.forEach((t,k)=>{t.setAttribute("aria-selected",k===i);t.tabIndex=k===i?0:-1});filtro=tabs[i].dataset.f;tabs[i].focus();lista()}
-tabs.forEach((t,i)=>{t.onclick=()=>tab(i);t.onkeydown=e=>{const n=tabs.length;if(e.key==="ArrowRight")tab((i+1)%n);if(e.key==="ArrowLeft")tab((i+n-1)%n)}});
-lista();
-function chk(id,ok,msg){$("#e-"+id).textContent=ok?"":msg;$("#"+id).setAttribute("aria-invalid",!ok);return ok}
-$("#form").onsubmit=e=>{e.preventDefault();$("#ok").textContent="";
-const a=chk("nome",$("#nome").value.trim().length>=2,"Informe seu nome com pelo menos 2 letras.");
-const b=chk("email",/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("#email").value),"Informe um e-mail válido, como nome@exemplo.com.");
-const c=chk("msg",$("#msg").value.trim().length>=10,"Escreva uma mensagem com pelo menos 10 caracteres.");
-if(a&&b&&c){$("#ok").textContent="Mensagem enviada. Obrigado pelo contato!";e.target.reset()}};
-$("#fl").onsubmit=e=>{e.preventDefault();$("#lok").textContent="";
-if(!$("#le").value.trim()||!$("#ls").value){$("#lerr").textContent="Preencha e-mail e senha para entrar.";return}
-$("#lerr").textContent="";$("#lok").textContent="Login de demonstração concluído."};
-$("#ver").onclick=e=>{const p=$("#ls"),on=p.type==="password";p.type=on?"text":"password";e.target.textContent=on?"Ocultar senha":"Mostrar senha";e.target.setAttribute("aria-pressed",on)};
-function route(){const l=location.hash==="#login";$("#login").hidden=!l;$("#site").hidden=l;if(l)$("#le").focus()}
-addEventListener("hashchange",route);route();
-const st={theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",fs:1,hc:false,mo:false};
-try{Object.assign(st,JSON.parse(localStorage.getItem("pf")||"{}"))}catch(e){}
-function apply(){R.dataset.theme=st.theme;if(st.hc)R.dataset.contrast="high";else delete R.dataset.contrast;R.dataset.motion=st.mo?"off":"on";R.style.setProperty("--fs",st.fs);
-$("#theme").textContent=st.theme==="dark"?"Modo claro":"Modo escuro";$("#theme").setAttribute("aria-pressed",st.theme==="dark");
-$("#contrast").setAttribute("aria-pressed",st.hc);$("#motion").setAttribute("aria-pressed",st.mo);
-try{localStorage.setItem("pf",JSON.stringify(st))}catch(e){}}
-$("#theme").onclick=()=>{st.theme=st.theme==="dark"?"light":"dark";apply()};
-$("#contrast").onclick=()=>{st.hc=!st.hc;apply()};
-$("#motion").onclick=()=>{st.mo=!st.mo;apply()};
-$("#fp").onclick=()=>{st.fs=Math.min(1.5,+(st.fs+.1).toFixed(1));apply()};
-$("#fm").onclick=()=>{st.fs=Math.max(.9,+(st.fs-.1).toFixed(1));apply()};
-$("#fr").onclick=()=>{st.fs=1;apply()};
-$("#a11yBtn").onclick=e=>{const h=$("#a11y").hidden;$("#a11y").hidden=!h;e.target.setAttribute("aria-expanded",h)};
-apply();
-</script>
+    <!-- ===== Tela de login ===== -->
+    <section id="login" hidden>
+      <div class="wrap narrow">
+        <h2>Entrar</h2>
+        <p>Acesse sua conta. Projeto de demonstração: os dados ficam salvos apenas neste navegador e nada é enviado a servidores.</p>
+        <form id="fl" novalidate>
+          <div class="field"><label for="le">E-mail</label><input id="le" type="email" autocomplete="email"></div>
+          <div class="field">
+            <label for="ls">Senha</label>
+            <input id="ls" type="password" autocomplete="current-password">
+            <button type="button" class="btn ghost mt" id="ver" aria-pressed="false">Mostrar senha</button>
+          </div>
+          <button class="btn" type="submit">Entrar</button>
+          <p class="err" id="lerr" role="alert"></p>
+        </form>
+        <p>Ainda não tem conta? <a href="#cadastro">Cadastre-se</a></p>
+        <p><a href="#inicio">Voltar ao site</a></p>
+      </div>
+    </section>
+
+    <!-- ===== Tela de cadastro ===== -->
+    <section id="cadastro" hidden>
+      <div class="wrap narrow">
+        <h2>Criar conta</h2>
+        <p>Preencha os dados abaixo. Projeto de demonstração: tudo fica salvo apenas neste navegador.</p>
+        <form id="fc" novalidate>
+          <div class="field"><label for="rnome">Nome completo</label><input id="rnome" autocomplete="name" aria-describedby="e-rnome"><p class="err" id="e-rnome"></p></div>
+          <div class="field"><label for="ridade">Idade</label><input id="ridade" type="number" min="13" max="120" inputmode="numeric" aria-describedby="e-ridade"><p class="err" id="e-ridade"></p></div>
+          <div class="field"><label for="remail">E-mail</label><input id="remail" type="email" autocomplete="email" aria-describedby="e-remail"><p class="err" id="e-remail"></p></div>
+          <div class="field">
+            <label for="rsenha">Senha</label>
+            <input id="rsenha" type="password" autocomplete="new-password" aria-describedby="dica-senha e-rsenha">
+            <p class="hint" id="dica-senha">Mínimo de 6 caracteres, com letras e números.</p>
+            <p class="err" id="e-rsenha"></p>
+          </div>
+          <div class="field"><label for="rsenha2">Confirmar senha</label><input id="rsenha2" type="password" autocomplete="new-password" aria-describedby="e-rsenha2"><p class="err" id="e-rsenha2"></p></div>
+          <div class="field">
+            <label for="rorigem">Como você conheceu o site?</label>
+            <select id="rorigem" aria-describedby="e-rorigem">
+              <option value="">Selecione uma opção</option>
+              <option value="amigos">Por amigos ou família</option>
+              <option value="redes">Redes sociais</option>
+              <option value="busca">Buscador (Google, Bing etc.)</option>
+              <option value="video">YouTube ou vídeos</option>
+              <option value="escola">Escola ou faculdade</option>
+              <option value="outros">Outros</option>
+            </select>
+            <p class="err" id="e-rorigem"></p>
+          </div>
+          <div class="field" id="campo-outro" hidden>
+            <label for="routro">Conte como conheceu</label>
+            <input id="routro" aria-describedby="e-routro">
+            <p class="err" id="e-routro"></p>
+          </div>
+          <button class="btn" type="submit">Criar conta</button>
+          <p class="err" id="cerr" role="alert"></p>
+        </form>
+        <p>Já tem conta? <a href="#login">Entrar</a></p>
+        <p><a href="#inicio">Voltar ao site</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Rodapé ===== -->
+  <footer>
+    <div class="wrap">
+      <div><h3>PixelForge</h3><p>Guia de hardware e periféricos para quem joga no PC.</p></div>
+      <div><h3>Navegação</h3><p><a href="#glossario">Glossário</a><br><a href="#setups">Setups</a><br><a href="#contato">Contato</a></p></div>
+      <div><h3>Projeto</h3><p>Projeto Final de Desenvolvimento de Interfaces, 2/2026.<br>Felipe Menezes da Costa Marinello, RA 22602246.</p></div>
+    </div>
+  </footer>
+
+  <!-- ===== Painel de acessibilidade ===== -->
+  <button class="btn a11y-btn" id="a11yBtn" aria-expanded="false" aria-controls="a11y">Acessibilidade</button>
+  <div id="a11y" hidden role="dialog" aria-label="Opções de acessibilidade">
+    <h3>Acessibilidade</h3>
+    <div class="row"><button class="btn ghost" id="theme" aria-pressed="false">Modo escuro</button><button class="btn ghost" id="contrast" aria-pressed="false">Alto contraste</button></div>
+    <div class="row"><button class="btn ghost" id="fm" aria-label="Diminuir fonte">A−</button><button class="btn ghost" id="fp" aria-label="Aumentar fonte">A+</button><button class="btn ghost" id="fr">Fonte padrão</button></div>
+    <div class="row"><button class="btn ghost" id="motion" aria-pressed="false">Pausar animações</button></div>
+  </div>
+
+  <script>
+/* ===== js/utils.js ===== */
+/* Utilitários compartilhados por todos os scripts */
+const R = document.documentElement;
+const $ = (seletor) => document.querySelector(seletor);
+const $$ = (seletor) => [...document.querySelectorAll(seletor)];
+
+/* Remove acentos e põe em minúsculas: "Latência" vira "latencia" */
+const normalizar = (texto) => texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/* localStorage com tratamento de erro (pode estar bloqueado no navegador) */
+function lerLS(chave, padrao) {
+  try {
+    const valor = JSON.parse(localStorage.getItem(chave));
+    return valor ?? padrao;
+  } catch (e) {
+    return padrao;
+  }
+}
+function gravarLS(chave, valor) {
+  try {
+    localStorage.setItem(chave, JSON.stringify(valor));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* Validação: mostra a mensagem em #e-<id> e marca o campo com aria-invalid */
+function validar(id, ok, mensagem) {
+  $("#e-" + id).textContent = ok ? "" : mensagem;
+  $("#" + id).setAttribute("aria-invalid", !ok);
+  return ok;
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+/* ===== js/dados.js ===== */
+/* Dados do site: glossário e slides do carrossel */
+
+const termos = [
+  { n: "FPS", c: "Desempenho", d: "Quadros por segundo. Quanto maior, mais fluida a imagem. Para muitos jogadores, 60 FPS é o mínimo confortável." },
+  { n: "Latência", c: "Desempenho", d: "Atraso entre a sua ação e a resposta na tela. Pesa mais em jogos competitivos." },
+  { n: "DLSS e FSR", c: "Desempenho", d: "Tecnologias que reconstroem a imagem em resolução maior a partir de uma menor, ganhando FPS com pouca perda de qualidade." },
+  { n: "Taxa de atualização (Hz)", c: "Imagem", d: "Quantas vezes o monitor atualiza a imagem por segundo. Um monitor de 144 Hz só mostra seu potencial se o PC entregar FPS próximo disso." },
+  { n: "Resolução", c: "Imagem", d: "Quantidade de pixels da imagem, como 1080p, 1440p e 4K. Mais pixels deixam tudo mais nítido, mas exigem mais da placa de vídeo." },
+  { n: "Ray tracing", c: "Imagem", d: "Técnica que simula o caminho da luz para criar reflexos e sombras realistas. Exige muito da placa de vídeo." },
+  { n: "GPU (placa de vídeo)", c: "Hardware", d: "Desenha as imagens do jogo. Na maioria dos casos, é a peça que mais influencia o FPS." },
+  { n: "Memória RAM", c: "Hardware", d: "Memória de trabalho do PC. Hoje, 16 GB é um ponto de partida comum para jogar." },
+  { n: "SSD NVMe", c: "Hardware", d: "Tipo de SSD ligado direto à placa-mãe. Carrega jogos bem mais rápido que um HD." },
+  { n: "Teclado mecânico", c: "Periféricos", d: "Cada tecla tem um interruptor próprio. Ele muda o som, o toque e a durabilidade." },
+  { n: "DPI do mouse", c: "Periféricos", d: "Sensibilidade do mouse: quanto o cursor anda a cada movimento da mão. Ajuste ao seu estilo de jogo." }
+];
+
+/* Gera o desenho SVG de uma mesa: fundo, cor do brilho, monitores [x, largura, altura] e posição do teclado */
+function mesa(fundo, brilho, monitores, tecladoX) {
+  const telas = monitores.map(([x, w, h]) =>
+    `<rect x="${x}" y="${190 - h}" width="${w}" height="${h}" rx="8" fill="#0B0A1F" stroke="${brilho}" stroke-width="3"/>` +
+    `<rect x="${x + 8}" y="${198 - h}" width="${w - 16}" height="${h - 16}" rx="3" fill="${brilho}" opacity=".3"/>` +
+    `<rect x="${x + w / 2 - 6}" y="190" width="12" height="16" fill="#2A2650"/>`
+  ).join("");
+  return `<svg viewBox="0 0 600 260" aria-hidden="true">` +
+    `<rect width="600" height="260" fill="${fundo}"/>` +
+    `<ellipse cx="300" cy="170" rx="260" ry="90" fill="${brilho}" opacity=".18"/>${telas}` +
+    `<rect y="204" width="600" height="56" fill="#241F4D"/>` +
+    `<rect x="${tecladoX}" y="222" width="150" height="18" rx="4" fill="#0B0A1F" stroke="${brilho}"/>` +
+    `<rect x="${tecladoX + 190}" y="222" width="22" height="30" rx="11" fill="#0B0A1F" stroke="${brilho}"/></svg>`;
+}
+
+const slides = [
+  { t: "Setup compacto: um monitor, teclado e mouse bem posicionados.", s: mesa("#1D1840", "#6FE3F5", [[190, 220, 120]], 200) },
+  { t: "Setup duplo: o jogo em um monitor, chat e música no outro.", s: mesa("#2A1747", "#FF6FAE", [[90, 200, 110], [310, 200, 110]], 170) },
+  { t: "Setup ultrawide: um monitor largo para corrida e simulação.", s: mesa("#10213F", "#8F7CFF", [[130, 340, 100]], 200) }
+];
+
+/* ===== js/acessibilidade.js ===== */
+/* Painel de acessibilidade: tema, contraste, tamanho da fonte e animações.
+   As preferências ficam salvas no localStorage (chave "pf"). */
+(function () {
+  const estado = {
+    theme: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+    fs: 1,       // fator de tamanho da fonte
+    hc: false,   // alto contraste
+    mo: false    // animações pausadas
+  };
+  Object.assign(estado, lerLS("pf", {}));
+
+  function aplicar() {
+    R.dataset.theme = estado.theme;
+    if (estado.hc) R.dataset.contrast = "high"; else delete R.dataset.contrast;
+    R.dataset.motion = estado.mo ? "off" : "on";
+    R.style.setProperty("--fs", estado.fs);
+
+    $("#theme").textContent = estado.theme === "dark" ? "Modo claro" : "Modo escuro";
+    $("#theme").setAttribute("aria-pressed", estado.theme === "dark");
+    $("#contrast").setAttribute("aria-pressed", estado.hc);
+    $("#motion").setAttribute("aria-pressed", estado.mo);
+    gravarLS("pf", estado);
+  }
+
+  $("#theme").onclick = () => { estado.theme = estado.theme === "dark" ? "light" : "dark"; aplicar(); };
+  $("#contrast").onclick = () => { estado.hc = !estado.hc; aplicar(); };
+  $("#motion").onclick = () => { estado.mo = !estado.mo; aplicar(); };
+  $("#fp").onclick = () => { estado.fs = Math.min(1.5, +(estado.fs + .1).toFixed(1)); aplicar(); };
+  $("#fm").onclick = () => { estado.fs = Math.max(.9, +(estado.fs - .1).toFixed(1)); aplicar(); };
+  $("#fr").onclick = () => { estado.fs = 1; aplicar(); };
+  $("#a11yBtn").onclick = (e) => {
+    const abrir = $("#a11y").hidden;
+    $("#a11y").hidden = !abrir;
+    e.target.setAttribute("aria-expanded", abrir);
+  };
+
+  aplicar();
+})();
+
+/* ===== js/glossario.js ===== */
+/* Glossário: busca por texto + filtro por categoria (abas acessíveis) */
+(function () {
+  let filtro = "todos";
+  const abas = $$("[role=tab]");
+
+  function listar() {
+    const busca = normalizar($("#q").value.trim());
+    const achados = termos.filter((t) =>
+      (filtro === "todos" || t.c === filtro) && normalizar(t.n).includes(busca)
+    );
+    $("#lista").innerHTML = achados.length
+      ? achados.map((t) => `<article class="card"><span class="tag">${t.c}</span><h3>${t.n}</h3><p>${t.d}</p></article>`).join("")
+      : `<p>Nenhum termo encontrado. Tente outra palavra ou limpe a busca.</p>`;
+    $("#count").textContent = achados.length + (achados.length === 1 ? " termo encontrado" : " termos encontrados");
+  }
+
+  function selecionarAba(i) {
+    abas.forEach((aba, k) => {
+      aba.setAttribute("aria-selected", k === i);
+      aba.tabIndex = k === i ? 0 : -1;
+    });
+    filtro = abas[i].dataset.f;
+    abas[i].focus();
+    listar();
+  }
+
+  $("#q").oninput = listar;
+  abas.forEach((aba, i) => {
+    aba.onclick = () => selecionarAba(i);
+    aba.onkeydown = (e) => {
+      const n = abas.length;
+      if (e.key === "ArrowRight") selecionarAba((i + 1) % n);
+      if (e.key === "ArrowLeft") selecionarAba((i + n - 1) % n);
+    };
+  });
+
+  listar();
+})();
+
+/* ===== js/carrossel.js ===== */
+/* Carrossel de setups: botões, bolinhas e setas do teclado */
+(function () {
+  let atual = 0;
+
+  $("#slides").innerHTML = slides.map((s, i) =>
+    `<figure class="slide" aria-roledescription="slide" aria-label="${i + 1} de ${slides.length}">${s.s}<figcaption>${s.t}</figcaption></figure>`
+  ).join("");
+
+  $("#dots").innerHTML = slides.map((s, i) =>
+    `<button class="dot" aria-label="Ir para imagem ${i + 1}" data-i="${i}"></button>`
+  ).join("");
+
+  function mostrar(i) {
+    atual = (i + slides.length) % slides.length; // volta ao início/fim
+    $$(".slide").forEach((el, k) => el.classList.toggle("on", k === atual));
+    $$(".dot").forEach((el, k) => el.setAttribute("aria-current", k === atual));
+  }
+
+  $("#prev").onclick = () => mostrar(atual - 1);
+  $("#next").onclick = () => mostrar(atual + 1);
+  $("#dots").onclick = (e) => { if (e.target.dataset.i) mostrar(+e.target.dataset.i); };
+  $(".carousel").addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") mostrar(atual - 1);
+    if (e.key === "ArrowRight") mostrar(atual + 1);
+  });
+
+  mostrar(0);
+})();
+
+/* ===== js/contato.js ===== */
+/* Formulário de contato: validação no navegador (nada é enviado a servidor) */
+$("#form").onsubmit = (e) => {
+  e.preventDefault();
+  $("#ok").textContent = "";
+
+  const nomeOk = validar("nome", $("#nome").value.trim().length >= 2, "Informe seu nome com pelo menos 2 letras.");
+  const emailOk = validar("email", EMAIL_RE.test($("#email").value), "Informe um e-mail válido, como nome@exemplo.com.");
+  const msgOk = validar("msg", $("#msg").value.trim().length >= 10, "Escreva uma mensagem com pelo menos 10 caracteres.");
+
+  if (nomeOk && emailOk && msgOk) {
+    $("#ok").textContent = "Mensagem enviada. Obrigado pelo contato!";
+    e.target.reset();
+  }
+};
+
+/* ===== js/auth.js ===== */
+/* Cadastro, login e sessão.
+   ATENÇÃO: é uma demonstração. Os dados ficam no localStorage do navegador.
+   Em um site real, isso seria feito em um servidor com banco de dados. */
+(function () {
+  const CHAVE_USUARIOS = "pf_usuarios";
+  const CHAVE_SESSAO = "pf_sessao";
+
+  /* ----- Senha: nunca guardamos o texto puro, só um hash SHA-256 com "sal" ----- */
+  const paraHex = (bytes) => [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const gerarSal = () => paraHex(crypto.getRandomValues(new Uint8Array(8)));
+
+  async function gerarHash(texto, sal) {
+    const dados = new TextEncoder().encode(sal + texto);
+    if (!window.crypto || !crypto.subtle) return btoa(String.fromCharCode(...dados)); // reserva (não seguro)
+    return paraHex(new Uint8Array(await crypto.subtle.digest("SHA-256", dados)));
+  }
+
+  /* ----- Acesso aos dados ----- */
+  const usuarios = () => lerLS(CHAVE_USUARIOS, []);
+  const usuarioAtual = () => usuarios().find((u) => u.email === lerLS(CHAVE_SESSAO, null));
+
+  /* ----- Cabeçalho: mostra "Entrar/Cadastrar" ou "Olá, Nome / Sair" ----- */
+  function atualizarCabecalho() {
+    const u = usuarioAtual();
+    $("#guestBox").hidden = !!u;
+    $("#userBox").hidden = !u;
+    if (u) $("#userName").textContent = u.nome.split(" ")[0]; // textContent evita injeção de HTML
+  }
+
+  /* ----- Campo "Conte como conheceu" só aparece em "Outros" ----- */
+  const alternarOutro = () => { $("#campo-outro").hidden = $("#rorigem").value !== "outros"; };
+  $("#rorigem").onchange = alternarOutro;
+
+  /* ----- Cadastro ----- */
+  $("#fc").onsubmit = async (e) => {
+    e.preventDefault();
+    $("#cerr").textContent = "";
+
+    const nome = $("#rnome").value.trim().replace(/\s+/g, " ");
+    const idade = Number($("#ridade").value);
+    const email = $("#remail").value.trim().toLowerCase();
+    const senha = $("#rsenha").value;
+    const origem = $("#rorigem").value;
+    const detalhe = $("#routro").value.trim();
+
+    const resultados = [
+      validar("rnome", nome.length >= 5 && nome.includes(" "), "Informe seu nome completo (nome e sobrenome)."),
+      validar("ridade", Number.isInteger(idade) && idade >= 13 && idade <= 120, "Informe uma idade entre 13 e 120 anos."),
+      validar("remail", EMAIL_RE.test(email), "Informe um e-mail válido, como nome@exemplo.com."),
+      validar("rsenha", senha.length >= 6 && /[A-Za-z]/.test(senha) && /\d/.test(senha), "A senha precisa ter 6 ou mais caracteres, com letras e números."),
+      validar("rsenha2", senha === $("#rsenha2").value, "As senhas não são iguais."),
+      validar("rorigem", origem !== "", "Escolha como você conheceu o site."),
+      validar("routro", origem !== "outros" || detalhe.length >= 3, "Conte em poucas palavras como conheceu.")
+    ];
+    if (resultados.includes(false)) return;
+
+    if (usuarios().some((u) => u.email === email)) {
+      validar("remail", false, "Este e-mail já está cadastrado. Tente entrar.");
+      return;
+    }
+
+    const sal = gerarSal();
+    const novo = {
+      nome, idade, email, origem,
+      origemDetalhe: origem === "outros" ? detalhe : "",
+      sal,
+      senhaHash: await gerarHash(senha, sal),
+      criadoEm: new Date().toISOString()
+    };
+
+    if (!gravarLS(CHAVE_USUARIOS, [...usuarios(), novo])) {
+      $("#cerr").textContent = "Não foi possível salvar o cadastro neste navegador.";
+      return;
+    }
+    gravarLS(CHAVE_SESSAO, email); // já entra logado após cadastrar
+    e.target.reset();
+    alternarOutro();
+    atualizarCabecalho();
+    location.hash = "#inicio";
+  };
+
+  /* ----- Login ----- */
+  $("#fl").onsubmit = async (e) => {
+    e.preventDefault();
+    $("#lerr").textContent = "";
+    const email = $("#le").value.trim().toLowerCase();
+    const senha = $("#ls").value;
+
+    if (!email || !senha) {
+      $("#lerr").textContent = "Preencha e-mail e senha para entrar.";
+      return;
+    }
+    const u = usuarios().find((x) => x.email === email);
+    // Mensagem única para não revelar se o e-mail existe
+    if (!u || (await gerarHash(senha, u.sal)) !== u.senhaHash) {
+      $("#lerr").textContent = "E-mail ou senha incorretos.";
+      return;
+    }
+    gravarLS(CHAVE_SESSAO, u.email);
+    e.target.reset();
+    atualizarCabecalho();
+    location.hash = "#inicio";
+  };
+
+  /* ----- Mostrar/ocultar senha ----- */
+  $("#ver").onclick = (e) => {
+    const campo = $("#ls");
+    const mostrar = campo.type === "password";
+    campo.type = mostrar ? "text" : "password";
+    e.target.textContent = mostrar ? "Ocultar senha" : "Mostrar senha";
+    e.target.setAttribute("aria-pressed", mostrar);
+  };
+
+  /* ----- Sair ----- */
+  $("#btnSair").onclick = () => {
+    gravarLS(CHAVE_SESSAO, null);
+    atualizarCabecalho();
+    location.hash = "#inicio";
+  };
+
+  atualizarCabecalho();
+})();
+
+/* ===== js/rotas.js ===== */
+/* Rotas por hash: #login e #cadastro mostram suas telas; o resto mostra o site */
+(function () {
+  const telas = { "#login": "login", "#cadastro": "cadastro" };
+  let anterior = null;
+
+  function rotear() {
+    const tela = telas[location.hash] || "site";
+    ["site", "login", "cadastro"].forEach((id) => { $("#" + id).hidden = id !== tela; });
+
+    if (tela === "login") $("#le").focus();
+    if (tela === "cadastro") $("#rnome").focus();
+
+    // Ao voltar para o site, rola até a seção do link (ou ao topo)
+    if (anterior && anterior !== tela) {
+      const alvo = tela === "site" ? document.getElementById(location.hash.slice(1)) : null;
+      if (alvo) alvo.scrollIntoView(); else window.scrollTo(0, 0);
+    }
+    anterior = tela;
+  }
+
+  addEventListener("hashchange", rotear);
+  rotear();
+})();
+  </script>
 </body>
 </html>
